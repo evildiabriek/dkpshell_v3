@@ -1,5 +1,12 @@
 const std = @import("std");
 
+pub const neededArg = struct {
+    allocator: std.mem.Allocator,
+    io: std.Io,
+    map: *std.process.Environ.Map,
+    arenaAllocator: *std.heap.ArenaAllocator,
+};
+
 pub const BLACK: usize = 0;
 pub const RED: usize = 1;
 pub const BLUE: usize = 2;
