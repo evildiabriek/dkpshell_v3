@@ -3,3 +3,6 @@
 /workspace.xml
 # Markdown personal settings
 /markdown.xml
+../zig-pkg
+../.zig-cache
+
