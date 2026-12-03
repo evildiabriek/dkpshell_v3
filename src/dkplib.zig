@@ -7,10 +7,10 @@ pub const neededArg = struct {
     arenaAllocator: *std.heap.ArenaAllocator,
 };
 
-pub const version =  @embedFile("../version");
+pub const version = @embedFile("version");
 pub const stable = false;
 pub const updateLog =
-    \\ 0.1.0 not stable: In dev
+    \\0.1.0 not stable: In dev
 ;
 pub const BLACK: usize = 0;
 pub const RED: usize = 1;
@@ -44,11 +44,11 @@ pub fn cprint(comptime fmt: []const u8, clr: usize, gpa: std.mem.Allocator, args
     std.debug.print("{s}{s}{s}", .{ colors[clr], fmtt, colors[6] });
 }
 
-pub fn cinput(comptime fmt: []const u8, clr: usize, nArg: neededArg, args: anytype) ![]u8 {
-    cprint(fmt, clr, nArg.allocator, args);
+pub fn cinput(comptime fmt: []const u8, clr: usize, nArg: neededArg, args: anytype) !?[]u8 {
+    try cprint(fmt, clr, nArg.allocator, args);
     var buffer: [5084]u8 = undefined;
-    const r = std.Io.File.stdin().reader(nArg.io, &buffer);
-    var interface = r.interface;
-    const line = try interface.takeDelimiter('\n') orelse return;
+    var r = std.Io.File.stdin().reader(nArg.io, &buffer);
+    var interface = &r.interface;
+    const line = try interface.takeDelimiter('\n') orelse return null;
     return line;
 }
