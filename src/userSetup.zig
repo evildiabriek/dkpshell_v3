@@ -81,7 +81,7 @@ pub const user = struct {
     pub fn detectUpdate(self: *@This()) !struct { bool, ?[]u8 } {
         try zlib.net._init(self.narg.allocator, self.narg.io);
         defer zlib.net._deinit();
-        const bufferV = try zlib.net.getPageRaw("https://raw.githubusercontent.com/evildiabriek/dkpshell_v3/refs/heads/master/version");
+        const bufferV = try zlib.net.getPageRaw("https://raw.githubusercontent.com/evildiabriek/dkpshell_v3/refs/heads/master/src/version");
         return blk: {
             if (std.mem.eql(u8, dkplib.version, bufferV)) {
                 break :blk .{ false, null };
